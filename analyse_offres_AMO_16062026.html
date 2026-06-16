@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse AMO — 16 juin 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f1320; color: #e0e4f0; min-height: 100vh; }
+  header { background: #1a1f2e; padding: 24px 32px; border-bottom: 2px solid #2a3050; }
+  header h1 { font-size: 1.6em; font-weight: 700; color: #7eb8f7; letter-spacing: 0.5px; }
+  header .meta { font-size: 0.85em; color: #8892b0; margin-top: 6px; }
+  .urgent-banner { background: linear-gradient(90deg, #7b1818, #b02020); padding: 10px 32px; font-size: 0.9em; font-weight: 600; color: #ffe0e0; letter-spacing: 0.3px; }
+  .urgent-banner span { background: #ff4444; color: white; padding: 2px 8px; border-radius: 3px; margin-right: 8px; font-size: 0.8em; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 28px 24px; }
+  .section-title { font-size: 1.15em; font-weight: 700; margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 2px solid #2a3050; letter-spacing: 0.4px; }
+  .section-title.green { color: #4caf7d; border-color: #4caf7d44; }
+  .section-title.yellow { color: #f0c040; border-color: #f0c04044; }
+  .section-title.red { color: #e05050; border-color: #e0505044; }
+  .card { background: #1a1f2e; border: 1px solid #2a3050; border-radius: 8px; padding: 20px 24px; margin-bottom: 16px; display: flex; gap: 20px; align-items: flex-start; }
+  .card.urgent-card { border-color: #aa3333; background: #1e1520; }
+  .card-map { flex-shrink: 0; }
+  .card-map img { width: 130px; height: 143px; border-radius: 6px; border: 1px solid #2a3050; object-fit: cover; background: #111; }
+  .card-body { flex: 1; }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .card-title { font-size: 1.05em; font-weight: 700; color: #c9d4f0; }
+  .badge { font-size: 0.72em; padding: 2px 8px; border-radius: 10px; font-weight: 600; letter-spacing: 0.3px; }
+  .badge-nukema { background: #1a3a5c; color: #7eb8f7; border: 1px solid #2a5080; }
+  .badge-aw { background: #1a3a20; color: #7ecf90; border: 1px solid #2a6030; }
+  .badge-fm { background: #3a2a1a; color: #e0a060; border: 1px solid #6a4a20; }
+  .badge-urgent { background: #7b1818; color: #ffcccc; border: 1px solid #cc3333; }
+  .score { font-size: 0.8em; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .score-high { background: #1a3a20; color: #5cd080; border: 1px solid #2a6030; }
+  .score-med { background: #3a3a1a; color: #d0c050; border: 1px solid #6a6020; }
+  .score-low { background: #3a2a1a; color: #d08050; border: 1px solid #6a4020; }
+  .card-meta { font-size: 0.82em; color: #8892b0; margin-bottom: 10px; line-height: 1.6; }
+  .card-meta strong { color: #b0bce0; }
+  .card-desc { font-size: 0.88em; color: #c0cce0; line-height: 1.6; margin-bottom: 12px; }
+  .checklist { list-style: none; font-size: 0.83em; }
+  .checklist li { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; color: #a0b0cc; transition: color 0.15s; }
+  .checklist li:hover { color: #e0e8ff; }
+  .checklist li input[type=checkbox] { accent-color: #4caf7d; width: 14px; height: 14px; cursor: pointer; flex-shrink: 0; }
+  .checklist li.done { color: #556070; text-decoration: line-through; }
+  .red-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .red-item { background: #16181f; border: 1px solid #2a2a38; border-radius: 6px; padding: 10px 14px; font-size: 0.82em; }
+  .red-item .ri-title { color: #c0c8dc; font-weight: 600; margin-bottom: 3px; }
+  .red-item .ri-reason { color: #606880; font-size: 0.9em; }
+  .synth { background: #1a1f2e; border: 1px solid #2a3050; border-radius: 8px; padding: 24px 28px; margin-top: 32px; }
+  .synth h3 { color: #7eb8f7; font-size: 1.05em; margin-bottom: 14px; }
+  .synth-stats { display: flex; gap: 24px; margin-bottom: 18px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-val { font-size: 2em; font-weight: 700; }
+  .stat-val.green { color: #4caf7d; }
+  .stat-val.yellow { color: #f0c040; }
+  .stat-val.red { color: #e05050; }
+  .stat-label { font-size: 0.76em; color: #8892b0; margin-top: 2px; }
+  .priorities { list-style: none; counter-reset: prio; }
+  .priorities li { counter-increment: prio; display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid #2a3050; font-size: 0.9em; }
+  .priorities li:last-child { border: none; }
+  .priorities li::before { content: counter(prio); background: #7eb8f7; color: #0f1320; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8em; flex-shrink: 0; }
+  .sources { font-size: 0.78em; color: #606880; margin-top: 24px; padding-top: 12px; border-top: 1px solid #2a3050; }
+  .deadline-soon { color: #ff6060; font-weight: 700; }
+  @media (max-width: 600px) { .card { flex-direction: column; } .card-map img { width: 100%; height: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔍 Veille AMO — Acoba | 16 juin 2026</h1>
+  <div class="meta">Sources : Nukema · AW Solutions · France Marchés &nbsp;|&nbsp; Profil : AMO médico-social, scolaire, blanchisseries, cuisines, programmation, faisabilité</div>
+</header>
+
+<div class="urgent-banner">
+  <span>⚡ URGENT</span>
+  SILENE HABITAT — Réseaux EU/EV, Nantes — Date limite : <strong>30/06/2026</strong> (14 jours)
+</div>
+
+<div class="container">
+
+  <!-- SECTION VERTE -->
+  <div class="section-title green">🎯 Offres prioritaires — AMO dans le cœur de métier</div>
+
+  <!-- SPL Grand Ouest -->
+  <div class="card">
+    <div class="card-map">
+      <img src="https://drive.usercontent.google.com/download?id=1aHb6cRrDRdCX0mRCHNhUXjURV_dYTYDt&export=view" alt="Carte SPL Grand Ouest – Nantes" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-title">SPL Grand Ouest — AMO Programmation Ferroviaire</span>
+        <span class="badge badge-nukema">Nukema</span>
+        <span class="score score-high">8/10</span>
+      </div>
+      <div class="card-meta">
+        <strong>Entité :</strong> SPL Grand Ouest &nbsp;|&nbsp;
+        <strong>Localisation :</strong> Nantes, Pays de la Loire &nbsp;|&nbsp;
+        <strong>Date limite :</strong> à confirmer (avis rectificatif)
+      </div>
+      <div class="card-desc">
+        Mission d'AMO pour la programmation d'une installation de maintenance ferroviaire (dépôt, ateliers). Équipement d'infrastructure publique majeur — cœur de cible Acoba sur la composante programmation et faisabilité. Périmètre technique et fonctionnel proche des équipements médico-sociaux et de service public.
+      </div>
+      <ul class="checklist" id="cl-spl">
+        <li><input type="checkbox" onchange="toggleDone(this)"> Consulter l'avis rectificatif pour la date limite</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Télécharger le DCE complet</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Analyser programme fonctionnel requis</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Valider composition équipe / partenaires</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Déposer candidature</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION JAUNE -->
+  <div class="section-title yellow">🟡 Offres à surveiller — AMO dans périmètre élargi</div>
+
+  <!-- CA Albigeois -->
+  <div class="card">
+    <div class="card-map">
+      <img src="https://drive.usercontent.google.com/download?id=1CCjqrqgEXO7-f1_NUtwCzlyLh7QMd2L_&export=view" alt="Carte CA Albigeois – Albi" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-title">CA Albigeois — AMO Cuisine Centrale</span>
+        <span class="badge badge-fm">France Marchés</span>
+        <span class="score score-med">7/10</span>
+      </div>
+      <div class="card-meta">
+        <strong>Entité :</strong> Communauté d'Agglomération de l'Albigeois &nbsp;|&nbsp;
+        <strong>Localisation :</strong> Albi, Occitanie &nbsp;|&nbsp;
+        <strong>Date limite :</strong> à confirmer
+      </div>
+      <div class="card-desc">
+        AMO pour la création ou rénovation d'une cuisine centrale — segment directement dans le cœur de cible Acoba (cuisines collectives). Bon potentiel de candidature si la mission couvre programmation et assistance à maîtrise d'ouvrage.
+      </div>
+      <ul class="checklist" id="cl-albi">
+        <li><input type="checkbox" onchange="toggleDone(this)"> Vérifier date limite et pièces du marché</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Évaluer périmètre de la mission</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Identifier références similaires (cuisines centrales)</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Déposer candidature si éligible</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Métropole Rouen -->
+  <div class="card">
+    <div class="card-map">
+      <img src="https://drive.usercontent.google.com/download?id=1XCGN-y4L35rpbHsu6vaXKJXMzmx9toMV&export=view" alt="Carte Métropole Rouen Normandie" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-title">Métropole Rouen Normandie — AMO EHPAD</span>
+        <span class="badge badge-fm">France Marchés</span>
+        <span class="score score-med">7/10</span>
+      </div>
+      <div class="card-meta">
+        <strong>Entité :</strong> Métropole Rouen Normandie &nbsp;|&nbsp;
+        <strong>Localisation :</strong> Rouen, Normandie &nbsp;|&nbsp;
+        <strong>Date limite :</strong> à confirmer
+      </div>
+      <div class="card-desc">
+        Mission d'AMO pour la création ou restructuration d'un EHPAD — pleinement dans le segment médico-social d'Acoba. Score élevé mais hors zone géographique habituelle.
+      </div>
+      <ul class="checklist" id="cl-rouen">
+        <li><input type="checkbox" onchange="toggleDone(this)"> Confirmer date limite et périmètre</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Évaluer intérêt géographique</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Envisager partenariat local si nécessaire</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Décision go/no-go</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SILENE HABITAT URGENT -->
+  <div class="card urgent-card">
+    <div class="card-map">
+      <img src="https://drive.usercontent.google.com/download?id=1tEduTYSNUa7bq81fGdYNFsycZLbrF8cN&export=view" alt="Carte SILENE HABITAT – Nantes" loading="lazy">
+    </div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-title">SILENE HABITAT — AMO Réseaux EU/EV</span>
+        <span class="badge badge-fm">France Marchés</span>
+        <span class="badge badge-urgent">⚡ URGENT</span>
+        <span class="score score-low">5/10</span>
+      </div>
+      <div class="card-meta">
+        <strong>Entité :</strong> SILENE HABITAT &nbsp;|&nbsp;
+        <strong>Localisation :</strong> Nantes, Pays de la Loire &nbsp;|&nbsp;
+        <strong>Date limite :</strong> <span class="deadline-soon">30/06/2026 — 14 jours</span>
+      </div>
+      <div class="card-desc">
+        AMO pour réseaux eaux usées et eaux vannes — périmètre technique spécialisé, borderline par rapport au cœur de métier Acoba. Intérêt limité mais à évaluer rapidement compte tenu de l'urgence. Score 5/10 : à traiter en dernier recours si capacité disponible.
+      </div>
+      <ul class="checklist" id="cl-silene">
+        <li><input type="checkbox" onchange="toggleDone(this)"> ⚡ Décision rapide go/no-go avant 23/06</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Lire descriptif complet de la mission</li>
+        <li><input type="checkbox" onchange="toggleDone(this)"> Évaluer compétences internes disponibles</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION ROUGE -->
+  <div class="section-title red">🔴 Offres ignorées — Hors profil AMO</div>
+  <div class="red-grid">
+    <div class="red-item">
+      <div class="ri-title">LOGISSIA — MOE Habitat Social</div>
+      <div class="ri-reason">Mission MOE architecture — hors AMO</div>
+    </div>
+    <div class="red-item">
+      <div class="ri-title">Le Mans Habitat — Réhabilitation logements</div>
+      <div class="ri-reason">MOE réhabilitation — hors profil</div>
+    </div>
+    <div class="red-item">
+      <div class="ri-title">Offre IT / Systèmes d'information</div>
+      <div class="ri-reason">Fournitures informatiques — hors AMO</div>
+    </div>
+    <div class="red-item">
+      <div class="ri-title">Mission hydraulique (collectivité)</div>
+      <div class="ri-reason">Génie hydraulique — hors profil Acoba</div>
+    </div>
+    <div class="red-item">
+      <div class="ri-title">Assurance décennale (groupement)</div>
+      <div class="ri-reason">Assurances — hors périmètre</div>
+    </div>
+    <div class="red-item">
+      <div class="ri-title">Fournitures mobilier bureau</div>
+      <div class="ri-reason">Fournitures — non pertinent</div>
+    </div>
+  </div>
+
+  <!-- SYNTHÈSE -->
+  <div class="synth">
+    <h3>🧠 Synthèse analytique</h3>
+    <div class="synth-stats">
+      <div class="stat">
+        <div class="stat-val green">1</div>
+        <div class="stat-label">Prioritaire 🎯</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val yellow">3</div>
+        <div class="stat-label">À surveiller 🟡</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val red">6+</div>
+        <div class="stat-label">Ignorées 🔴</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" style="color:#ff6060">1</div>
+        <div class="stat-label">⚡ Urgente (&lt;21j)</div>
+      </div>
+    </div>
+    <ol class="priorities">
+      <li><strong>SPL Grand Ouest (Nantes) :</strong> Confirmer la date limite (rectificatif), télécharger le DCE et préparer la candidature — AMO programmation équipement public, 8/10.</li>
+      <li><strong>CA Albigeois (Albi) :</strong> AMO cuisine centrale — cœur de cible. Vérifier périmètre et date limite rapidement.</li>
+      <li><strong>Métropole Rouen (EHPAD) :</strong> Médico-social pur — évaluer le vecteur géographique (Normandie) et décider go/no-go.</li>
+    </ol>
+  </div>
+
+  <div class="sources">
+    Sources : Nukema (alerte email 14/06/2026) · AW Solutions (alerte email 15/06/2026) · France Marchés (alerte email 15/06/2026, 1 offre visible sur 20) · Analyse automatisée Acoba AMO · 16/06/2026
+  </div>
+
+</div>
+
+<script>
+// Restore checkbox states from localStorage
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.checklist input[type=checkbox]').forEach(function(cb, i) {
+    var key = 'amo_cb_' + i;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      cb.closest('li').classList.add('done');
+    }
+  });
+});
+
+function toggleDone(cb) {
+  var li = cb.closest('li');
+  var idx = Array.from(document.querySelectorAll('.checklist input[type=checkbox]')).indexOf(cb);
+  li.classList.toggle('done', cb.checked);
+  localStorage.setItem('amo_cb_' + idx, cb.checked ? '1' : '0');
+}
+</script>
+</body>
+</html>
